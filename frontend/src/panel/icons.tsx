@@ -41,16 +41,9 @@ export function Icon({ name, size = 16, ...rest }: { name: IconName; size?: numb
 export function Logo({ size = 22 }: { size?: number }) {
   return (
     <svg width={size} height={size} viewBox="0 0 32 32" aria-hidden="true">
-      <defs>
-        <linearGradient id="plg" x1="0" y1="0" x2="1" y2="1">
-          <stop offset="0" stopColor="#9cc2ff" />
-          <stop offset="1" stopColor="#3b6cff" />
-        </linearGradient>
-      </defs>
-      <path d="M16 2l12 14-12 14L4 16 16 2z" fill="url(#plg)" />
-      <path d="M16 2v28" stroke="#06091a" strokeOpacity=".55" strokeWidth="1.4" />
-      <path d="M4 16h24" stroke="#06091a" strokeOpacity=".3" strokeWidth="1" />
-      <path d="M16 2l12 14H16V2z" fill="#fff" fillOpacity=".28" />
+      <rect x="1.5" y="1.5" width="29" height="29" rx="8" fill="#f28ac4" stroke="#141210" strokeWidth="3" />
+      <path d="M10 7h12v18l-3-2.5-3 2.5-3-2.5-3 2.5z" fill="#fffdf5" stroke="#141210" strokeWidth="2.2" strokeLinejoin="round" />
+      <path d="M13 13h6M13 17h4" stroke="#141210" strokeWidth="2" strokeLinecap="round" />
     </svg>
   );
 }

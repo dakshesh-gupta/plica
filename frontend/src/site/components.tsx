@@ -36,54 +36,6 @@ export function useSeededEngine(ask?: string) {
   return { engine, reset: useCallback(() => { setEngine(null); setNonce((n) => n + 1); }, []) };
 }
 
-/** Animated tile field in the spirit of the reference reel. Pauses off-screen, static for reduced motion. */
-export function Mosaic({ cell = 38, className = '' }: { cell?: number; className?: string }) {
-  const ref = useRef<HTMLCanvasElement>(null);
-  useEffect(() => {
-    const cv = ref.current!;
-    const ctx = cv.getContext('2d')!;
-    let w = 0, h = 0, cols = 0, rows = 0, phases: number[] = [], raf = 0, visible = true;
-    const mouse = { x: -999, y: -999 };
-    const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
-    const size = () => {
-      const r = cv.parentElement!.getBoundingClientRect();
-      const dpr = Math.min(devicePixelRatio || 1, 2);
-      w = r.width; h = r.height;
-      cv.width = w * dpr; cv.height = h * dpr;
-      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-      cols = Math.ceil(w / cell); rows = Math.ceil(h / cell);
-      phases = Array.from({ length: cols * rows }, () => Math.random() * Math.PI * 2);
-      draw(0);
-    };
-    const draw = (t: number) => {
-      ctx.clearRect(0, 0, w, h);
-      for (let y = 0; y < rows; y++) {
-        for (let x = 0; x < cols; x++) {
-          const i = y * cols + x;
-          const cx = x * cell + cell / 2, cy = y * cell + cell / 2;
-          const d = Math.hypot(cx - mouse.x, cy - mouse.y);
-          const near = Math.max(0, 1 - d / 190);
-          const v = 0.5 + 0.5 * Math.sin(t * 0.0006 + phases[i] + x * 0.18 - y * 0.12);
-          const light = 9 + v * 20 + near * 38;
-          ctx.fillStyle = `hsl(${222 + v * 8}, 88%, ${light}%)`;
-          ctx.fillRect(x * cell + 2, y * cell + 2, cell - 4, cell - 4);
-        }
-      }
-    };
-    const loop = (t: number) => { if (visible) draw(t); raf = requestAnimationFrame(loop); };
-    size();
-    const ro = new ResizeObserver(size);
-    ro.observe(cv.parentElement!);
-    const io = new IntersectionObserver(([e]) => (visible = e.isIntersecting));
-    io.observe(cv);
-    const mv = (e: PointerEvent) => { const r = cv.getBoundingClientRect(); mouse.x = e.clientX - r.left; mouse.y = e.clientY - r.top; };
-    window.addEventListener('pointermove', mv);
-    if (!reduce) raf = requestAnimationFrame(loop);
-    return () => { cancelAnimationFrame(raf); ro.disconnect(); io.disconnect(); window.removeEventListener('pointermove', mv); };
-  }, [cell]);
-  return <canvas ref={ref} className={`mosaic ${className}`} aria-hidden="true" />;
-}
-
 function MiniReceipt({ title, run, commitment, present }: { title: string; run: Run; commitment: string; present: boolean }) {
   const r = run.receipt;
   const others = r.memoryCommitments.filter((c) => c !== commitment);

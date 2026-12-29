@@ -74,16 +74,16 @@ export function Verify({ query }: { query: URLSearchParams }) {
       <div className="wrap">
         <header className="phead">
           <div className="tag"><span className="tag__dot" /> Runs in your browser · no request to Plica’s server</div>
-          <h1>Verify a <em className="serif">receipt</em></h1>
+          <h1>Verify a receipt</h1>
           <p className="lede">Paste a receipt and its texts. The page recomputes SHA-256 hashes, checks the ECDSA P-256 signature against the signer’s public key and checks the anchor. Demo receipts use a browser-generated key; real receipts use the user’s wallet signature.</p>
         </header>
 
         <div className="vgrid">
-          <section className="glass vin" aria-label="Inputs">
+          <section className="vin" aria-label="Inputs">
             <div className="vin__btns">
               <button className="pill pill--solid" onClick={async () => load(await makeSample('valid'), 'Valid sample')}><Icon name="check" size={14} /> Load a valid sample</button>
-              <button className="pill pill--ghost" onClick={async () => load(await makeSample('tampered'), 'Tampered sample')}><Icon name="alert" size={14} /> Load a tampered sample</button>
-              <button className="pill pill--ghost" onClick={async () => load(await makeSample('forged'), 'Forged receipt')}><Icon name="x" size={14} /> Load a forged receipt</button>
+              <button className="pill" onClick={async () => load(await makeSample('tampered'), 'Tampered sample')}><Icon name="alert" size={14} /> Load a tampered sample</button>
+              <button className="pill" onClick={async () => load(await makeSample('forged'), 'Forged receipt')}><Icon name="x" size={14} /> Load a forged receipt</button>
             </div>
             {loaded && <p className="vin__loaded"><Icon name="check" size={13} /> {loaded}</p>}
             <label>Receipt JSON
@@ -101,7 +101,7 @@ export function Verify({ query }: { query: URLSearchParams }) {
             </details>
           </section>
 
-          <section className="glass vout" aria-live="polite" aria-label="Result">
+          <section className="vout" aria-live="polite" aria-label="Result">
             {!report ? (
               <div className="vout__empty"><Icon name="shield" size={30} /><h3>Waiting for a receipt</h3><p>Load a sample on the left, or paste your own.</p></div>
             ) : (

@@ -3,19 +3,19 @@ export type BadgeState = 'capturing' | 'anchored' | 'recorded' | 'failed' | 'key
 
 const CSS = `
 :host{all:initial}
-.b{display:inline-flex;align-items:center;gap:7px;margin:8px 0 2px;padding:5px 11px 5px 9px;border-radius:99px;font:700 12px/1 ui-sans-serif,system-ui,-apple-system,Segoe UI,sans-serif;border:1px solid rgba(143,163,224,.3);background:#0e1322;color:#98a2c3;cursor:pointer;box-shadow:0 4px 18px rgba(0,0,0,.25)}
-.b:hover{border-color:#4f8cff}
-.b.anchored{color:#3ad29f;border-color:rgba(58,210,159,.45);background:#0b1f1c}
-.b.recorded{color:#8db6ff;border-color:rgba(79,140,255,.45);background:#0d1630}
-.b.failed,.b.key-error{color:#ff6b7b;border-color:rgba(255,107,123,.5);background:#2a1017}
+.b{display:inline-flex;align-items:center;gap:7px;margin:8px 0 2px;padding:5px 11px 5px 9px;border-radius:99px;font:700 12px/1 ui-sans-serif,system-ui,-apple-system,Segoe UI,sans-serif;border:2px solid #141210;background:#fffbf0;color:#141210;cursor:pointer;box-shadow:3px 3px 0 #141210}
+.b:hover{filter:brightness(.95)}
+.b.anchored{background:#c4ecdd}
+.b.recorded{background:#dde5ff}
+.b.failed,.b.key-error{background:#ffd6dc}
 .b.capturing{cursor:progress}
-.sp{width:11px;height:11px;border-radius:50%;border:2px solid rgba(143,163,224,.3);border-top-color:#4f8cff;animation:r .7s linear infinite}
+.sp{width:11px;height:11px;border-radius:50%;border:2px solid rgba(143,163,224,.3);border-top-color:#ff7a1a;animation:r .7s linear infinite}
 @keyframes r{to{transform:rotate(360deg)}}
 svg{width:13px;height:13px;stroke:currentColor;fill:none;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
-.t{position:fixed;right:18px;bottom:18px;z-index:2147483647;max-width:340px;padding:12px 14px;border-radius:14px;background:#0e1322;color:#e7ebf8;border:1px solid rgba(79,140,255,.5);font:600 13px/1.45 ui-sans-serif,system-ui,sans-serif;box-shadow:0 18px 50px rgba(0,0,0,.45);display:flex;gap:10px;align-items:flex-start}
-.t.err{border-color:rgba(255,107,123,.6)}
-.t small{display:block;color:#98a2c3;font-weight:500;margin-top:2px}
-.t button{all:unset;cursor:pointer;color:#8db6ff;font-weight:700;margin-top:6px;display:inline-block}
+.t{position:fixed;right:18px;bottom:18px;z-index:2147483647;max-width:340px;padding:12px 14px;border-radius:14px;background:#fffbf0;color:#141210;border:2px solid #141210;font:600 13px/1.45 ui-sans-serif,system-ui,sans-serif;box-shadow:5px 5px 0 #141210;display:flex;gap:10px;align-items:flex-start}
+.t.err{background:#ffd6dc}
+.t small{display:block;color:#4a4338;font-weight:500;margin-top:2px}
+.t button{all:unset;cursor:pointer;color:#23409a;font-weight:700;margin-top:6px;display:inline-block}
 `;
 const ICON = {
   check: '<svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>',

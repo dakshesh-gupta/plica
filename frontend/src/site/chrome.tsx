@@ -14,16 +14,9 @@ const LINKS: { id: string; label: string }[] = [
 
 export function Nav({ route, onVideo }: { route: Route['path']; onVideo: () => void }) {
   const [open, setOpen] = useState(false);
-  const [solid, setSolid] = useState(false);
-  useEffect(() => {
-    const on = () => setSolid(window.scrollY > 24);
-    on();
-    window.addEventListener('scroll', on, { passive: true });
-    return () => window.removeEventListener('scroll', on);
-  }, []);
-  useEffect(() => setOpen(false), [route]);
+    useEffect(() => setOpen(false), [route]);
   return (
-    <header className={`nav${solid ? ' nav--solid' : ''}${open ? ' nav--open' : ''}`}>
+    <header className={`nav${open ? ' nav--open' : ''}`}>
       <a className="nav__brand" href="#/" aria-label="Plica home"><Logo size={26} /><span>Plica</span></a>
       <nav className="nav__links" aria-label="Sections">
         {LINKS.map((l) => (
@@ -31,8 +24,8 @@ export function Nav({ route, onVideo }: { route: Route['path']; onVideo: () => v
         ))}
       </nav>
       <div className="nav__cta">
-        <a className={`pill pill--ghost${route === '/verify' ? ' is-on' : ''}`} href="#/verify">Verify a receipt</a>
-        <a className={`pill pill--solid${route === '/demo' ? ' is-on' : ''}`} href="#/demo">Try the demo <Icon name="chev" size={13} /></a>
+        <a className={`pill${route === '/verify' ? ' is-on' : ''}`} href="#/verify">Verify a receipt</a>
+        <a className={`pill pill--solid${route === '/demo' ? ' is-on' : ''}`} href="#/demo">Try the demo</a>
       </div>
       <button className="nav__burger" aria-label="Menu" aria-expanded={open} onClick={() => setOpen((o) => !o)}><span /><span /></button>
       {open && (
@@ -47,42 +40,10 @@ export function Nav({ route, onVideo }: { route: Route['path']; onVideo: () => v
   );
 }
 
-/** Left: scroll meter with percentage (a nod to the reference reel). Right: quick links. */
-export function Rails({ onVideo }: { onVideo: () => void }) {
-  const [pct, setPct] = useState(0);
-  useEffect(() => {
-    const on = () => {
-      const h = document.documentElement;
-      const max = h.scrollHeight - h.clientHeight;
-      setPct(max > 0 ? Math.round((h.scrollTop / max) * 100) : 0);
-    };
-    on();
-    window.addEventListener('scroll', on, { passive: true });
-    window.addEventListener('resize', on);
-    return () => { window.removeEventListener('scroll', on); window.removeEventListener('resize', on); };
-  }, []);
-  const ticks = 26;
-  return (
-    <>
-      <aside className="rail rail--l" aria-hidden="true">
-        <div className="meter">
-          {Array.from({ length: ticks }, (_, i) => <i key={i} className={i < Math.round((pct / 100) * ticks) ? 'on' : ''} />)}
-        </div>
-        <span className="rail__pct">{pct}%</span>
-      </aside>
-      <aside className="rail rail--r">
-        <a href={SITE.links.github} target="_blank" rel="noreferrer" aria-label="GitHub repository" title="GitHub"><Icon name="link" size={15} /></a>
-        <button onClick={onVideo} aria-label="Watch the demo video" title="Demo video"><Icon name="play" size={15} /></button>
-        <a href={SITE.links.guide} target="_blank" rel="noreferrer" aria-label="Product and technical guide" title="Guide"><Icon name="receipt" size={15} /></a>
-      </aside>
-    </>
-  );
-}
-
 export function Footer({ onVideo }: { onVideo: () => void }) {
   return (
     <footer className="foot">
-      <div className="foot__arc" aria-hidden="true" />
+      <p className="foot__word" aria-hidden="true">plica</p>
       <div className="foot__grid">
         <div className="foot__brand">
           <div className="nav__brand"><Logo size={30} /><span>Plica</span></div>
@@ -118,7 +79,7 @@ export function VideoModal({ onClose }: { onClose: () => void }) {
             <Icon name="play" size={34} />
             <h3>Your 3-minute demo goes here</h3>
             <p>Set <code>links.demoVideoEmbed</code> and <code>links.demoVideoWatch</code> in <code>src/site/site.config.ts</code>. Meanwhile, the interactive demo runs the same story in your browser.</p>
-            <button className="pill pill--solid" onClick={() => { onClose(); go('/demo'); }}>Try the demo <Icon name="chev" size={13} /></button>
+            <button className="pill pill--solid" onClick={() => { onClose(); go('/demo'); }}>Try the demo</button>
           </div>
         ) : (
           <iframe src={SITE.links.demoVideoEmbed} title="Plica demo" allow="accelerometer; autoplay; encrypted-media; picture-in-picture" allowFullScreen />

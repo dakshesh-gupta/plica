@@ -112,7 +112,7 @@ export function Demo() {
       <div className="wrap wrap--wide">
         <header className="phead">
           <div className="tag"><span className="tag__dot" /> Demo mode · sample data</div>
-          <h1>Try the <em className="serif">demo</em></h1>
+          <h1>Try the demo</h1>
           <p className="lede">The full flow without installing anything. Memories are pre-filled, the model is a stub, the key is generated in your browser (no wallet needed) and the chain anchor is simulated. The hashing, signing, encryption and key destruction are real.</p>
         </header>
 
@@ -151,11 +151,11 @@ export function Demo() {
               </div>
               <form className="chat__in" onSubmit={(e) => { e.preventDefault(); send(input); }}>
                 <input value={input} onChange={(e) => setInput(e.target.value)} placeholder={busy ? 'Working…' : 'Message the demo model'} disabled={!ready} aria-label="Message" />
-                <button className="pill pill--solid" disabled={busy || !input.trim()} type="submit">Send <Icon name="chev" size={13} /></button>
+                <button className="pill pill--solid" disabled={busy || !input.trim()} type="submit">Send</button>
               </form>
             </section>
 
-            <section className="glass script" aria-label="Demo script">
+            <section className="script" aria-label="Demo script">
               <header><h3>Demo script</h3><span>{doneCount} / {steps.length}</span></header>
               <div className="script__bar"><i style={{ width: `${(doneCount / steps.length) * 100}%` }} /></div>
               <ol>
